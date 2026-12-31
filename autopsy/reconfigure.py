@@ -183,7 +183,7 @@ class Parameter(object):
 
         # Sanity check
         if not isinstance(default, type) or ( value is not None and not isinstance(value, type) ):
-            raise TypeError("Type '%s' does not match given values '%s / %s'." % (type.__name__, default, value))
+            raise TypeError("Type '%s' for parameter '%s' does not match given values '%s / %s'." % (type.__name__, name, default, value))
 
         # TODO: Do properties dynamically using property().
         # But beware of https://stackoverflow.com/questions/1325673/how-to-add-property-to-a-class-dynamically
@@ -282,7 +282,7 @@ class Parameter(object):
                 raise ValueError("Value '%s' is not a valid enumerated element." % (new_value))
 
         if not isinstance(new_value, self.type):
-            raise ValueError("Value '%s' is not of a type '%s'." % (new_value, self.type.__name__))
+            raise ValueError("Value '%s' for parameter '%s' is not of a type '%s'." % (new_value, self.name, self.type.__name__))
 
         self.__value = new_value
 
@@ -446,7 +446,7 @@ class ConstrainedP(Parameter):
     @min.setter
     def min(self, new_value):
         if not isinstance(new_value, self.type):
-            raise ValueError("Value '%s' is not of a type '%s'." % (new_value, self.type.__name__))
+            raise ValueError("Value '%s' for parameter '%s' is not of a type '%s'." % (new_value, self.name, self.type.__name__))
 
         self.__min = new_value
 
@@ -459,7 +459,7 @@ class ConstrainedP(Parameter):
     @max.setter
     def max(self, new_value):
         if not isinstance(new_value, self.type):
-            raise ValueError("Value '%s' is not of a type '%s'." % (new_value, self.type.__name__))
+            raise ValueError("Value '%s' for parameter '%s' is not of a type '%s'." % (new_value, self.name, self.type.__name__))
 
         self.__max = new_value
 
@@ -474,7 +474,7 @@ class ConstrainedP(Parameter):
                 raise ValueError("Value '%s' is not a valid enumerated element." % (new_value))
 
         if not isinstance(new_value, self.type):
-            raise ValueError("Value '%s' is not of a type '%s'." % (new_value, self.type.__name__))
+            raise ValueError("Value '%s' for parameter '%s' is not of a type '%s'." % (new_value, self.name, self.type.__name__))
 
         if not self.min <= new_value <= self.max:
             raise ValueError("Value '%s' is not in %s <= value <= %s range." % (formatNumber(new_value), formatNumber(self.min), formatNumber(self.max)))
